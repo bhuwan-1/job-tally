@@ -1,0 +1,307 @@
+/* ==========================================================================
+   JobTally popup — "ink on paper" ledger
+   Fraunces (display serif) + IBM Plex Mono (figures), cream paper, deep
+   ink green, vermillion accent. Tally marks do the talking.
+   ========================================================================== */
+
+:root {
+  --paper: #f4eee0;
+  --paper-deep: #ece4d2;
+  --ink: #1c2b21;
+  --ink-soft: #46544a;
+  --ink-faint: #8b9489;
+  --rule: #d8cfba;
+  --vermillion: #d4502a;
+
+  --linkedin: #2a6db0;
+  --seek: #c2347a;
+  --indeed: #3558a4;
+  --glassdoor: #2f8c54;
+  --other: #6e6452;
+
+  --serif: "Fraunces", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  width: 380px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 580px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* paper grain */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.42 0 0 0 0 0.35 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------- masthead */
+.masthead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 14px 18px 10px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.wordmark {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+.wordmark em {
+  font-style: italic;
+  font-weight: 560;
+  color: var(--vermillion);
+}
+.masthead-rule { flex: 1; border-top: 1px solid var(--rule); }
+.masthead-note {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--ink-faint);
+}
+
+/* ----------------------------------------------------------------- hero */
+.hero {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--rule);
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.hero-number {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 58px;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.hero-label {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+
+.hero-week { margin-top: 12px; }
+.tallies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  min-height: 22px;
+  align-items: center;
+}
+.tally-group {
+  position: relative;
+  display: inline-flex;
+  gap: 6px;
+  height: 22px;
+}
+.tally-mark {
+  width: 2.5px;
+  height: 22px;
+  background: var(--ink);
+  border-radius: 1px;
+  animation: stroke 0.25s ease both;
+}
+.tally-group .tally-mark:nth-child(odd)  { transform: rotate(2deg); }
+.tally-group .tally-mark:nth-child(even) { transform: rotate(-2.5deg); }
+/* fifth mark: the diagonal strike, in vermillion */
+.tally-strike {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 9px;
+  height: 2.5px;
+  background: var(--vermillion);
+  border-radius: 1px;
+  transform: rotate(-24deg);
+  transform-origin: center;
+  animation: strike 0.3s 0.15s ease both;
+}
+.tally-overflow {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.hero-week-caption {
+  margin-top: 8px;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.04em;
+}
+.mono-strong { font-weight: 600; color: var(--ink); }
+
+@keyframes stroke { from { transform: scaleY(0); opacity: 0; } }
+@keyframes strike { from { transform: rotate(-24deg) scaleX(0); } }
+@keyframes rise   { from { transform: translateY(6px); opacity: 0; } }
+
+/* ---------------------------------------------------------------- panels */
+.panel {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--rule);
+  animation: rise 0.45s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.panel-grow {
+  flex: 1;
+  min-height: 90px;
+  overflow-y: auto;
+  animation-delay: 0.14s;
+}
+.panel-title {
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  color: var(--ink-faint);
+  margin-bottom: 9px;
+}
+
+/* per-site bars */
+.site-row {
+  display: grid;
+  grid-template-columns: 74px 1fr 26px;
+  align-items: center;
+  gap: 10px;
+  padding: 3.5px 0;
+}
+.site-name { font-size: 11px; color: var(--ink-soft); }
+.site-bar-track { height: 8px; background: var(--paper-deep); }
+.site-bar {
+  height: 100%;
+  min-width: 2px;
+  background: var(--site-color, var(--ink));
+  transition: width 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.site-count {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* entries list */
+.entries { list-style: none; }
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+.entry:last-child { border-bottom: none; }
+.entry-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  align-self: center;
+  background: var(--site-color, var(--ink));
+}
+.entry-main { flex: 1; min-width: 0; }
+.entry-title {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+a.entry-title { text-decoration: none; display: block; }
+a.entry-title:hover { color: var(--vermillion); }
+.entry-meta {
+  font-size: 9.5px;
+  color: var(--ink-faint);
+  letter-spacing: 0.03em;
+}
+.entry-delete {
+  border: none;
+  background: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-faint);
+  cursor: pointer;
+  padding: 2px 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.entry:hover .entry-delete { opacity: 1; }
+.entry-delete:hover { color: var(--vermillion); }
+
+/* empty state */
+.empty { padding: 14px 4px 8px; }
+.empty-headline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.empty-sub { font-size: 10.5px; color: var(--ink-soft); max-width: 280px; }
+
+/* ------------------------------------------------------- add form + footer */
+.footer, .add-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 18px 14px;
+  background: var(--paper);
+}
+.add-form { flex-direction: column; border-top: 1.5px solid var(--ink); }
+.add-row { display: flex; gap: 8px; }
+
+.add-form input, .add-form select {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink-soft);
+  padding: 6px 2px;
+  outline: none;
+}
+.add-form input { width: 100%; }
+.add-form input:focus { border-bottom-color: var(--vermillion); }
+.add-form select { flex: 1; cursor: pointer; }
+
+.btn {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  cursor: pointer;
+  border: 1.5px solid var(--ink);
+  transition: transform 0.08s ease, background 0.15s, color 0.15s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-ink { background: var(--ink); color: var(--paper); }
+.btn-ink:hover { background: var(--vermillion); border-color: var(--vermillion); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--paper-deep); }
+.footer .btn-ink { flex: 1; }
+
+/* scrollbar to match the paper */
+.panel-grow::-webkit-scrollbar { width: 6px; }
+.panel-grow::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 3px; }

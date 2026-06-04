@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>JobTally</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,560;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <span class="wordmark">Job<em>Tally</em></span>
+    <span class="masthead-rule"></span>
+    <span class="masthead-note">application&nbsp;ledger</span>
+  </header>
+
+  <!-- ledger hero -->
+  <section class="hero">
+    <div class="hero-count">
+      <span id="total" class="hero-number">0</span>
+      <span class="hero-label">applications<br />logged</span>
+    </div>
+    <div class="hero-week">
+      <div id="tallies" class="tallies" aria-hidden="true"></div>
+      <div class="hero-week-caption">
+        <span id="week-count" class="mono-strong">0</span> this week ·
+        <span id="today-count" class="mono-strong">0</span> today
+      </div>
+    </div>
+  </section>
+
+  <!-- per-site breakdown -->
+  <section class="panel">
+    <h2 class="panel-title">By site</h2>
+    <div id="sites" class="sites"></div>
+  </section>
+
+  <!-- recent entries -->
+  <section class="panel panel-grow">
+    <h2 class="panel-title">Entries</h2>
+    <ul id="entries" class="entries"></ul>
+    <div id="empty" class="empty" hidden>
+      <p class="empty-headline">Nothing in the ledger yet.</p>
+      <p class="empty-sub">
+        Apply on LinkedIn, Seek, Indeed or Glassdoor and it'll be tallied
+        automatically — or log one by hand below.
+      </p>
+    </div>
+  </section>
+
+  <!-- manual add (slides open) -->
+  <form id="add-form" class="add-form" hidden>
+    <input id="add-title" type="text" placeholder="Job title" required autocomplete="off" />
+    <input id="add-company" type="text" placeholder="Company" required autocomplete="off" />
+    <div class="add-row">
+      <select id="add-site">
+        <option value="linkedin">LinkedIn</option>
+        <option value="seek">Seek</option>
+        <option value="indeed">Indeed</option>
+        <option value="glassdoor">Glassdoor</option>
+        <option value="other">Other</option>
+      </select>
+      <button type="submit" class="btn btn-ink">Log it</button>
+      <button type="button" id="add-cancel" class="btn btn-ghost">Cancel</button>
+    </div>
+  </form>
+
+  <footer class="footer">
+    <button id="add-toggle" class="btn btn-ink">＋ Log manually</button>
+    <button id="export" class="btn btn-ghost">Export CSV</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
